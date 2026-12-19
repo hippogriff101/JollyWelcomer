@@ -12,7 +12,9 @@ load_dotenv()
 
 log = logging.getLogger("freddie-welcomer")
 app = App(token=os.getenv("SLACK_BOT_TOKEN"))
-public_channel = "C0A38C6LZL5"
+public_channel = os.getenv("PUBLIC_ID")
+private_channel = os.getenv("PRIVATE_ID")
+admin_id = os.getenv("ADMIN")
 emojis = [
     "freddie-working",
     "freddie-not-working",
@@ -54,6 +56,19 @@ def clubs_reactio (message, client):
 def handle_other_messages():
     pass
 
+@app.command("/freddie")
+def main_command(ack, command, client, respond):
+    ack()
+    text = command.get("text", "").strip()
+    if text == "join":
+        log.info(f"{command['user_id']} wants to join {private_channel}.")
+        client.chat_postMessage(
+            channel=admin_id,
+            text=f"Hey <@{admin_id}>! <@{command['user_id']}> wants to join <#{private_channel}>",
+        )
+    else:
+        log.info("Unknown command triggered!")
+        respond(f"I'm sorry, I don't know that one! If you think something is wrong, check with <@{admin_id}>.")
 @app.event("member_joined_channel")
 def someone_joined(event, say):
     log.info(f"Someone joined {event.get("channel")}!")
