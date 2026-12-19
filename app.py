@@ -62,6 +62,7 @@ def main_command(ack, command, client, respond):
     text = command.get("text", "").strip()
     if text == "join":
         log.info(f"{command['user_id']} wants to join {private_channel}.")
+        respond(f"Request sent to <@{admin_id}, you'll might hear back soon!")
         client.chat_postMessage(
             channel=admin_id,
             text=f"Hey <@{admin_id}>! <@{command['user_id']}> wants to join <#{private_channel}>",
