@@ -162,6 +162,16 @@ def someone_joined(event, say):
     else:
         pass
 
+@app.event("member_left_channel")
+def someone_joined(event, client):
+    log.info(f"{event['user']} left {event.get('channel')}!")
+    if event.get("channel") == public_channel:
+        client.chat_postMessage(channel=admin_id, text=f"<@{event['user']}> left <#{event.get('channel')}>!")
+    elif event.get("channel") == private_channel:
+        client.chat_postMessage(channel=admin_id, text=f"<@{event['user']}> left <#{event.get('channel')}>!")
+    else:
+        pass
+
 if __name__ == "__main__":
     handler = SocketModeHandler(app, os.getenv("SLACK_APP_TOKEN"))
     log.info("Bot awake!")
