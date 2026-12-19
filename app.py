@@ -54,8 +54,17 @@ def clubs_reactio (message, client):
     )
 
 @app.event("message")
-def handle_other_messages():
-    pass
+def handle_other_messages(client, message, say):
+    value = random.randint(1,100)
+    if value == 73:
+        client.reactions_add(
+            channel=message["channel"],
+            timestamp=message["ts"],
+            name=random.choice(["clubs-icon", "clubs"])
+        )
+        say(text = f"woof", thread_ts=message["ts"])
+    else:
+        pass
 
 @app.command("/freddie")
 def main_command(ack, command, client, respond):
@@ -131,9 +140,20 @@ def invitation(ack, body, client, respond):
         else:
             raise
 
+@app.event("app_mention")
+def pinged(ack, event, say, client):
+    ack()
+    log.info(f"Bot pinged by {event['user']}.")
+    client.reactions_add(
+        channel=event["channel"],
+        timestamp=event["ts"],
+        name=random.choice(emojis)
+    )
+    say(text = f"Heya, I'm <@{admin_id}>'s welcomer bot!\nWho are you?", thread_ts=event["ts"])
+
 @app.event("member_joined_channel")
 def someone_joined(event, say):
-    log.info(f"Someone joined {event.get('channel')}!")
+    log.info(f"{event['user']} joined {event.get('channel')}!")
     
     if event.get("channel") == public_channel:
         say(f"Welcome to <@{admin_id}>'s castle, <@{event['user']}>!")
