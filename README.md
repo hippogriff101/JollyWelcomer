@@ -37,3 +37,12 @@ cp .env.example .env
 
 3. Run it
 
+## Credits
+
+This project came together with a little help from a few different places:
+
+- The Advent Guide: Even though it’s designed for a JavaScript bot, it gave me great inspiration for how to structure things and feature ideas.
+
+- My Friends: Thanks for keeping me company while I tried (and failed) to finish before 1am, sadly failing as I needed to go.
+
+- Documentation & Claude: While I wrote the  majority of the code myself, various docs, google searches  and Claude helped me on a few tricky parts.
