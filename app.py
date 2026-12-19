@@ -61,7 +61,6 @@ def handle_other_messages(client, message, say):
             timestamp=message["ts"],
             name=random.choice(["clubs-icon", "clubs"])
         )
-        say(text = f"woof", thread_ts=message["ts"])
     else:
         pass
 
@@ -151,11 +150,12 @@ def pinged(ack, event, say, client):
     say(text = f"Heya, I'm <@{admin_id}>'s welcomer bot!\nWho are you?", thread_ts=event["ts"])
 
 @app.event("member_joined_channel")
-def someone_joined(event, say):
+def someone_joined(event, say, client):
     log.info(f"{event['user']} joined {event.get('channel')}!")
     
     if event.get("channel") == public_channel:
         say(f"Welcome to <@{admin_id}>'s castle, <@{event['user']}>!")
+        client.chat_postMessage(channel=admin_id, text=f"<@{event['user']}> joined <#{event.get('channel')}>!! :yay:")
     elif event.get("channel") == private_channel:
         say(f"Woah! You've graduated to <@{admin_id}>'s T2, <@{event['user']}>. Make yourself at home!")
     else:
