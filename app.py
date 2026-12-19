@@ -164,4 +164,6 @@ def someone_joined(event, say):
 
 if __name__ == "__main__":
     handler = SocketModeHandler(app, os.getenv("SLACK_APP_TOKEN"))
+    log.info("Bot awake!")
+    app.client.chat_postMessage(channel=admin_id, text="The bot is awake and ready for service!")    
     handler.start()
