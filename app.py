@@ -59,7 +59,7 @@ def handle_other_messages(client, message, say):
         client.reactions_add(
             channel=message["channel"],
             timestamp=message["ts"],
-            name=random.choice(["clubs-icon", "clubs"])
+            name=random.choice(emojis)
         )
     else:
         pass
