@@ -55,7 +55,7 @@ def clubs_reactio (message, client):
 
 @app.event("message")
 def handle_other_messages(client, message, say):
-    if random.randint(1,10) == 10:
+    if random.randint(1,15) == 10:
         client.reactions_add(
             channel=message["channel"],
             timestamp=message["ts"],
