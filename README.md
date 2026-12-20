@@ -6,9 +6,13 @@ This is a Python Slack Bot made for Day 4 of [Hack Club's Advent](https://advent
 
 - Welcome message when joining both public and private personal channels
 
-- Reactions and responces to hardcoded words / phrases _and_ app mention 
+- Reactions and responces to hardcoded words / phrases _and_ app mention
+
+- Every message has a chance of getting a random freddie emoji
 
 - Command to request to join the Tier Two Channel with reason modle and approval button in admin's DM's
+
+- Admin updated via DM's with the bot on joins, leaves bots status and more
 
 - Reusablility by changing `.env` values
 
